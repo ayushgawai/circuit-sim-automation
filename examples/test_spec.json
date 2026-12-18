@@ -1,0 +1,74 @@
+"""
+Example test specification JSON for circuit-sim-automation.
+
+Usage:
+    circuit-sim regress --spec examples/test_spec.json
+
+Run all examples:
+    python scripts/smoke_test.py
+"""
+
+{
+  "tests": [
+    {
+      "name": "half_adder_exhaustive",
+      "module": "half_adder",
+      "description": "Exhaustive test of all 4 input combinations",
+      "ports": [
+        {"name": "a", "direction": "input", "width": 1},
+        {"name": "b", "direction": "input", "width": 1},
+        {"name": "sum", "direction": "output", "width": 1},
+        {"name": "cout", "direction": "output", "width": 1}
+      ],
+      "vectors": [
+        {"a": 0, "b": 0},
+        {"a": 0, "b": 1},
+        {"a": 1, "b": 0},
+        {"a": 1, "b": 1}
+      ],
+      "tags": ["functional", "exhaustive"]
+    },
+    {
+      "name": "full_adder_exhaustive",
+      "module": "full_adder",
+      "description": "All 8 input combinations for full adder",
+      "ports": [
+        {"name": "a", "direction": "input", "width": 1},
+        {"name": "b", "direction": "input", "width": 1},
+        {"name": "cin", "direction": "input", "width": 1},
+        {"name": "sum", "direction": "output", "width": 1},
+        {"name": "cout", "direction": "output", "width": 1}
+      ],
+      "vectors": [
+        {"a": 0, "b": 0, "cin": 0},
+        {"a": 0, "b": 0, "cin": 1},
+        {"a": 0, "b": 1, "cin": 0},
+        {"a": 0, "b": 1, "cin": 1},
+        {"a": 1, "b": 0, "cin": 0},
+        {"a": 1, "b": 0, "cin": 1},
+        {"a": 1, "b": 1, "cin": 0},
+        {"a": 1, "b": 1, "cin": 1}
+      ],
+      "tags": ["functional", "exhaustive"]
+    },
+    {
+      "name": "comparator_corners",
+      "module": "comparator_2bit",
+      "description": "Corner cases: equal, min, max inputs",
+      "ports": [
+        {"name": "a", "direction": "input", "width": 2},
+        {"name": "b", "direction": "input", "width": 2},
+        {"name": "eq", "direction": "output", "width": 1},
+        {"name": "gt", "direction": "output", "width": 1},
+        {"name": "lt", "direction": "output", "width": 1}
+      ],
+      "vectors": [
+        {"a": 0, "b": 0},
+        {"a": 3, "b": 3},
+        {"a": 0, "b": 3},
+        {"a": 3, "b": 0}
+      ],
+      "tags": ["corner"]
+    }
+  ]
+}

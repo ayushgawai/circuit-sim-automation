@@ -1,0 +1,10 @@
+"""requirements.txt for circuit-sim-automation."""
+
+# No external dependencies — uses only Python standard library.
+# Icarus Verilog (iverilog/vvp) is needed for actual simulation:
+#   https://github.com/steveicarus/iverilog
+#
+# Install Icarus Verilog on Windows (via MSYS2):
+#   pacman -S mingw-w64-x86_64-iverilog
+#
+# Or download from: https://bleyer.org/icarus/
